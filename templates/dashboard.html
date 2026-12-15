@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Température & Humidité (DHT11)</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Conteneur des cartes */
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Carte */
+        .card {
+            width: 260px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Titre carte */
+        .card-title {
+            background: #4da3ff;
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* Valeur */
+        .card-value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        /* Temps */
+        .card-time {
+            color: gray;
+            margin: 10px 0;
+        }
+
+        /* Bouton */
+        .btn {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #4da3ff;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2f86e0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Dashboard Température & Humidité (DHT11)</h1>
+
+<div class="cards">
+
+    <!-- Carte Température -->
+    <div class="card">
+        <div class="card-title">Température</div>
+
+        <div class="card-value" id="temp">-- °C</div>
+
+        <div class="card-time" id="temp-time">
+            --
+        </div>
+
+        <button class="btn"
+                onclick="location.href='/graph_temp/'">
+            Voir graphe température
+        </button>
+    </div>
+
+    <!-- Carte Humidité -->
+    <div class="card">
+        <div class="card-title">Humidité</div>
+
+        <div class="card-value" id="hum">-- %</div>
+
+        <div class="card-time" id="hum-time">
+            --
+        </div>
+
+        <button class="btn"
+                onclick="location.href='/graph_hum/'">
+            Voir graphe humidité
+        </button>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>
