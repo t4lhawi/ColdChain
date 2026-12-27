@@ -18,9 +18,9 @@ def latest_json(request):
         "humidity":    last["hum"],
         "timestamp":   last["dt"].isoformat()
     })
-def graph_temp(request):
-    return render(request, "graph_temp.html")
 
 
-def graph_hum(request):
-    return render(request, "graph_hum.html")
+def readings(request):
+    from django.conf import settings
+    rows = Dht11.objects.order_by("-pk").values("temp", "hum", "dt")[:500]
+    return JsonResponse({"rows": list(rows), "low": settings.TEMP_MIN, "high": settings.TEMP_MAX})

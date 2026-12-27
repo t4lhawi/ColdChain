@@ -23,3 +23,8 @@ media/
 .vscode/
 .DS_Store
 Thumbs.db
+
+.env
+!.env.example
+collected/
+node_modules/

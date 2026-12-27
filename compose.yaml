@@ -1,0 +1,42 @@
+x-app: &app
+  image: coldchain-local
+  pull_policy: never
+  env_file: .env
+  volumes: ["data:/data"]
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  migrate:
+    <<: *app
+    build: .
+    depends_on: {}
+    restart: "no"
+    command: python manage.py migrate --noinput
+  web:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+  alerts:
+    <<: *app
+    command: python manage.py alerts
+  mqtt:
+    <<: *app
+    command: python manage.py mqtt
+  broker:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports: ["127.0.0.1:${MQTT_HOST_PORT:-1883}:1883"]
+    environment:
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Run setup.sh}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        mosquitto_passwd -b -c /tmp/passwords sensor "$$MQTT_PASSWORD"
+        chown mosquitto:mosquitto /tmp/passwords
+        printf 'listener 1883\nallow_anonymous false\npassword_file /tmp/passwords\n' >/tmp/broker.conf
+        exec mosquitto -c /tmp/broker.conf
+volumes:
+  data:

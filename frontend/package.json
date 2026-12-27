@@ -1,0 +1,14 @@
+{
+  "name": "coldchain",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.jsx --bundle --minify --outfile=../static/app.js"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.4",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
