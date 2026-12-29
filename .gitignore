@@ -1,3 +1,11 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+/firmware/**/secrets.h
+/firmware/**/arduino_secrets.h
+
 # Python
 __pycache__/
 *.py[cod]
@@ -9,22 +17,37 @@ env/
 
 # Django and local data
 *.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 staticfiles/
+collected/
 media/
-.env
+
+# Node and Vite (backend/static is deployed with Django)
+node_modules/
+.vite/
+/frontend/dist/
+
+# ESP32 builds from Arduino IDE, Arduino CLI and PlatformIO
+/firmware/**/build/
+/firmware/**/.pio/
+/firmware/**/*.bin
+/firmware/**/*.elf
+/firmware/**/*.map
+/firmware/**/**/build
 
 # Test and tool caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+coverage/
+htmlcov/
+*.log
 
 # Editors and operating systems
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
-
-.env
-!.env.example
-collected/
-node_modules/

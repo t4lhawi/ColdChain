@@ -1,0 +1,131 @@
+﻿nav,
+main {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+nav,
+nav strong,
+nav span,
+nav button,
+.intro,
+.intro a,
+.caption,
+h2,
+.bar,
+.filters,
+.legend,
+.thermal,
+.thermal span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav {
+  height: 70px;
+  gap: 24px;
+}
+nav strong {
+  margin-right: auto;
+  font-size: 23px;
+  letter-spacing: -1px;
+  font-weight: 800;
+}
+nav strong svg {
+  width: 37px;
+  height: 37px;
+  background: var(--primary);
+  color: white;
+  padding: 5px;
+  border-radius: 12px;
+}
+nav span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+nav i {
+  background: #15ae82;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 4px var(--mint);
+}
+nav .offline i {
+  background: var(--orange);
+  box-shadow: 0 0 0 4px var(--peach);
+}
+nav button {
+  padding: 10px;
+  border-radius: 50%;
+}
+main {
+  padding: 30px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.intro,
+.bar {
+  justify-content: space-between;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1.3px;
+  font-weight: 800;
+  line-height: 1.22;
+}
+.caption {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 6px;
+}
+.caption svg {
+  width: 15px;
+  height: 15px;
+}
+.intro a {
+  background: var(--primary);
+  padding: 12px 18px;
+  color: white;
+  border: none;
+}
+.intro a:hover {
+  background: #1146b4;
+}
+.intro a[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+p[role="alert"] {
+  color: var(--orange);
+  background: var(--peach);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+section,
+article {
+  border-radius: 20px;
+  overflow: hidden;
+}
+section {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 24px 28px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+  font-weight: 800;
+}
+h2 svg {
+  color: var(--green);
+  width: 21px;
+  height: 21px;
+}

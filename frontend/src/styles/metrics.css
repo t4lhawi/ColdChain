@@ -1,0 +1,62 @@
+﻿article {
+  position: relative;
+  isolation: isolate;
+  background: var(--ice);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 20px 38px;
+  align-items: start;
+}
+.alpine {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 0;
+  width: 59%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent, #000 42%);
+}
+.dark .alpine {
+  filter: brightness(0.68) saturate(1.2);
+}
+.metric + .metric {
+  border-left: 1px solid #7b9ac45c;
+  padding-left: 38px;
+}
+.metric h2 {
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 700;
+  gap: 7px;
+}
+.metric strong {
+  display: block;
+  font-size: 56px;
+  line-height: 1.15;
+  letter-spacing: -2.6px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+.metric small {
+  font-size: 0.52em;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+.thermal {
+  grid-column: 1/-1;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.thermal span:first-child,
+td span {
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-weight: 800;
+  gap: 6px;
+}
+.thermal svg {
+  width: 16px;
+  height: 16px;
+}

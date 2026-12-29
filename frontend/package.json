@@ -2,13 +2,18 @@
   "name": "coldchain",
   "private": true,
   "scripts": {
-    "build": "esbuild main.jsx --bundle --minify --outfile=../static/app.js"
+    "dev": "vite",
+    "build": "esbuild src/main.jsx --loader:.woff2=dataurl --bundle --minify --outfile=../backend/static/app.js"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
     "chart.js": "^4.6.4",
     "esbuild": "^0.28.2",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
   }
 }

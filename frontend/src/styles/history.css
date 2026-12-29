@@ -1,0 +1,90 @@
+﻿.filters {
+  gap: 12px;
+}
+.switch {
+  display: flex;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--page);
+}
+.switch button {
+  padding: 7px 14px;
+  color: var(--muted);
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+}
+.switch button:hover {
+  color: var(--ink);
+}
+.switch [aria-pressed="true"] {
+  color: var(--green);
+  background: var(--surface);
+  box-shadow: 0 1px 5px #14284c20;
+}
+select {
+  padding: 10px;
+}
+.legend {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 18px 0 15px;
+  gap: 6px;
+}
+.legend svg {
+  stroke-width: 4;
+  color: var(--green);
+}
+.legend.hum svg {
+  color: var(--blue);
+}
+.legend i {
+  background: var(--band);
+  border: 1px dashed var(--boundary);
+  width: 19px;
+  height: 11px;
+  margin-left: 14px;
+  border-radius: 2px;
+}
+.chart-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  gap: 32px;
+}
+.plot {
+  height: 246px;
+  position: relative;
+}
+.plot-message {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 10px;
+  background: var(--surface);
+  border-radius: 10px;
+  color: var(--muted);
+}
+dl {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+dt {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+dd {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+}
+dl .warn,
+dl .ok {
+  background: none;
+}

@@ -1,11 +1,9 @@
 import json
-import time
 from datetime import timedelta
 from urllib.request import urlopen
 
 from django.conf import settings as cfg
 from django.core.mail import send_mail
-from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
@@ -66,11 +64,3 @@ def dispatch():
                 continue
             print(channel, "giving up on delivery", item.pk)
         item.delete()
-
-
-class Command(BaseCommand):
-    def handle(self, **options):
-        while True:
-            process()
-            dispatch()
-            time.sleep(1)

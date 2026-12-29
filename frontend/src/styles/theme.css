@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+dl,
+dd,
+p {
+  margin: 0;
+}
+body {
+  font:
+    500 14px/1.45 "Manrope Variable",
+    sans-serif;
+}
+.app {
+  --page: #f4f7fc;
+  --surface: #fff;
+  --ink: #12284b;
+  --muted: #536785;
+  --line: #dfe7f2;
+  --green: #205fea;
+  --blue: #00799d;
+  --band: #eaf6f5;
+  --boundary: #55a99f;
+  --orange: #a53e09;
+  --peach: #ffeddc;
+  --mint: #dcf8ef;
+  --safe: #08735b;
+  --ice: #e4f1ff;
+  --primary: #1859d9;
+  color: var(--ink);
+  background: var(--page);
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+}
+.dark {
+  color-scheme: dark;
+  --page: #0a1528;
+  --surface: #121f37;
+  --ink: #edf4ff;
+  --muted: #b2c4dd;
+  --line: #293c58;
+  --green: #80afff;
+  --blue: #78e2ff;
+  --band: #153838;
+  --boundary: #58a69f;
+  --orange: #ffb678;
+  --peach: #472a20;
+  --safe: #73ebcc;
+  --mint: #123c39;
+  --ice: #172f55;
+  --primary: #245edb;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+button,
+select,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 13px;
+}
+button:hover,
+select:hover {
+  background: var(--page);
+  border-color: var(--muted);
+}
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.warn {
+  color: var(--orange);
+  background: var(--peach);
+}
+.ok {
+  color: var(--safe);
+  background: var(--mint);
+}
+.pending {
+  color: var(--muted);
+  background: var(--surface);
+}

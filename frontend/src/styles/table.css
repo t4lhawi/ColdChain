@@ -1,0 +1,36 @@
+﻿.scroll {
+  overflow: auto;
+  margin-top: 18px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 14px 18px;
+}
+th {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+th,
+tr:hover {
+  background: var(--page);
+}
+td {
+  font-weight: 600;
+}
+tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+td span {
+  font-size: 12px;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+}
