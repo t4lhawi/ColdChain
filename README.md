@@ -60,3 +60,32 @@ docker compose stop
 ```
 
 SQLite conserve les mesures, les comptes et les incidents dans `/data/db.sqlite3` sur le volume Docker `data`. La commande `docker compose down -v` supprime ce volume et ses données.
+
+## Intelligence artificielle
+
+Le tableau de bord distingue les mesures réelles, les prévisions et les anomalies. Seules les mesures peuvent ouvrir ou clôturer un incident. Voir la [méthode et les résultats](docs/intelligence-artificielle.md), la [fiche de proposition](docs/proposition-ia.pdf) et le [notebook exécuté](backend/machine_learning/notebooks/TP_Cold_Chain.ipynb).
+
+Après reconstruction avec les commandes ci-dessus, Compose applique les migrations automatiquement. Pour vérifier le schéma et entraîner sur les mesures réelles dans le conteneur web, utilisez les commandes suivantes.
+
+```powershell
+docker compose exec web python manage.py showmigrations DHT
+docker compose exec web python manage.py train_model --source sensor --anomalies
+docker compose exec web python manage.py evaluate_model --source sensor
+```
+
+Le modèle réel nécessite au moins 100 exemples exploitables à cadence régulière. Tant que l’historique est insuffisant, la commande refuse l’entraînement et le tableau indique « Prédiction indisponible ». Pour reproduire la démonstration sans alimenter la base du capteur, utilisez la simulation indépendante.
+
+```powershell
+docker compose exec web python -m machine_learning.synthetic
+docker compose exec web python manage.py train_model --source tutorial --csv machine_learning/data/synthetic_cold_chain.csv --anomalies
+docker compose exec web python manage.py evaluate_model --source tutorial
+```
+
+Pour utiliser le CSV fourni en cours, placez-le dans le dossier du projet puis exécutez les commandes suivantes.
+
+```powershell
+docker compose cp ./cold_chain.csv web:/app/machine_learning/data/cold_chain.csv
+docker compose exec web python manage.py train_model --source tutorial --anomalies
+```
+
+Les deux modèles sont distincts dans le volume Docker. Le fichier CSV copié dans le conteneur disparaît lors de sa recréation. Conservez l’original séparément.

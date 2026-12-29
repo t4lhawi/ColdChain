@@ -6,6 +6,7 @@ import DashboardIntro from "./components/DashboardIntro";
 import Metric from "./components/Metric";
 import ThermalStatus from "./components/ThermalStatus";
 import ReadingHistory from "./components/ReadingHistory";
+import Intelligence from "./components/Intelligence";
 import RecentReadings from "./components/RecentReadings";
 import useReadings from "./hooks/useReadings";
 import { DEFAULT_LIMIT, STALE_AFTER_MS } from "./config";
@@ -78,6 +79,7 @@ export default function Dashboard() {
           setLimit={setLimit}
           emptyText={emptyText}
         />
+        <Intelligence series={series} dark={dark} error={error} />
         <RecentReadings
           rows={rows}
           low={low}

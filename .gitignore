@@ -51,3 +51,8 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Données et modèles d’apprentissage
+/backend/machine_learning/data/*.csv
+/backend/machine_learning/models/
+.ipynb_checkpoints/

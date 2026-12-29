@@ -62,3 +62,27 @@ class Operateur(models.Model):
 
     def __str__(self):
         return self.user.username
+
+
+class Prediction(models.Model):
+    measurement = models.ForeignKey(Dht11, related_name="predictions", on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    target_at = models.DateTimeField(db_index=True)
+    current = models.FloatField()
+    predicted = models.FloatField()
+    interval = models.PositiveSmallIntegerField()
+    horizon = models.PositiveSmallIntegerField()
+    model = models.CharField(max_length=64)
+    version = models.CharField(max_length=32)
+    status = models.CharField(max_length=24)
+    mae = models.FloatField()
+    actual = models.FloatField(null=True)
+    actual_at = models.DateTimeField(null=True)
+    score = models.FloatField(null=True)
+    is_anomaly = models.BooleanField(null=True)
+    detected_at = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["measurement", "version"], name="unique_measurement_model")
+        ]

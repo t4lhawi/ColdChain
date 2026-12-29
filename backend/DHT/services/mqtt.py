@@ -6,6 +6,7 @@ from django.db import close_old_connections, transaction
 
 from DHT.serializers import DHT11serialize
 from .incidents import traiter_mesure
+from .forecast import schedule
 
 
 def receive(client, topic, message):
@@ -17,7 +18,9 @@ def receive(client, topic, message):
         if reading.is_valid():
             close_old_connections()
             with transaction.atomic():
-                traiter_mesure(reading.save())
+                mesure = reading.save()
+                traiter_mesure(mesure)
+                schedule(mesure)
             return
     except (ValueError, RecursionError, OverflowError):
         pass

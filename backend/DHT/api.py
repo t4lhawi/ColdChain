@@ -8,6 +8,7 @@ from django.utils.crypto import constant_time_compare
 from rest_framework.permissions import BasePermission, IsAuthenticated
 from django.db import transaction
 from .services import traiter_mesure
+from .services.forecast import schedule
 
 
 class SensorPermission(BasePermission):
@@ -38,3 +39,4 @@ class Dhtviews(generics.CreateAPIView):
     def perform_create(self, serializer):
         mesure = serializer.save()
         traiter_mesure(mesure)
+        schedule(mesure)

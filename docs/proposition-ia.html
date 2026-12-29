@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<title>ColdChain • Proposition IA</title>
+<style>
+@page {size:A4;margin:13mm}
+body{font:10.5pt/1.33 "Segoe UI",sans-serif;color:#193356;max-width:178mm;margin:auto}
+h1{font-size:20pt;line-height:1.15;margin:14px 0;letter-spacing:-.6px}
+header{display:flex;justify-content:space-between;color:#1859d9;font-weight:700;border-bottom:2px solid;padding-bottom:10px}
+h2{font-size:13pt;color:#135bc1;margin:12px 0 3px}
+p{margin:0} small{font-size:10pt;color:#536785}
+.diagram{background:#eaf3ff;padding:14px;text-align:center;margin-top:7px;border-radius:10px;font-weight:600}
+.diagram div{display:flex;justify-content:space-around;margin-top:10px;gap:10px}
+.diagram span{background:white;padding:9px;flex:1;border-radius:6px;font-size:10pt}
+</style>
+<header>ColdChain <b>Option A · Prévision et prévention</b></header>
+<h1>Intégration de l'intelligence artificielle dans un système IoT de surveillance de la chaîne du froid</h1>
+<small>Mohamed Talhaoui et Mohamed Hrir</small>
+<h2>Problématique et objectifs</h2>
+<p>Lorsqu’un réfrigérateur dépasse 8 °C, le temps disponible pour intervenir est déjà réduit. Peut-on prévenir l’opérateur pendant que la température reste entre 2 et 8 °C ? Nous estimons la prochaine température utile et signalons séparément les comportements atypiques.</p>
+<h2>Données nécessaires</h2>
+<p>Le tutoriel fournit un schéma à la minute avec température, humidité, ambiance, porte, compresseur et alimentation. Le DHT11 mesure seulement température et humidité. Nous utilisons ses deux observations précédentes, les variations, la tendance et les statistiques glissantes. À cadence de 20 minutes, la cible est la prochaine mesure. À la minute, elle est à +15 minutes.</p>
+<h2>Méthodes utilisées</h2>
+<p>Nous comparons persistance, régression linéaire et forêt aléatoire par validation chronologique. Les cibles qui atteignent la période suivante sont exclues. Isolation Forest détecte les écarts sans étiquette de panne.</p>
+<h2>Architecture d’intégration</h2>
+<div class="diagram">DHT11 → HTTP ou MQTT → Django → SQLite
+<div><span>Mesure réelle → seuils 2–8 °C<br>Incident officiel et acquittements</span><span>Après validation → modèle Joblib<br>Prévision et score d’anomalie</span></div>
+↓<br>API authentifiée → tableau de bord React</div>
+<h2>Scénario de test</h2>
+<p>À 10 h, une mesure de 7 °C et une prévision de 8,5 °C à 10 h 20 doivent produire une alerte préventive seule. Si la mesure réelle atteint 9 °C, l’incident devient prioritaire. À 6 °C, l’alerte précédente est comptée comme fausse.</p>
+<h2>Critères d’évaluation</h2>
+<p>Sur les 20 % les plus récents, comparer MAE, RMSE et R² à la persistance. Mesurer la précision, le rappel et les fausses alertes. Sur la simulation de 30 jours, la forêt obtient une MAE de 0,371 °C mais un rappel de seulement 38,8 %.</p>
+<h2>Limites et perspectives</h2>
+<p>Les cinq relevés irréguliers disponibles ne permettent pas de valider un modèle réel. Collecter plusieurs cycles réguliers avant le réentraînement. Une excursion intermédiaire peut échapper à la prévision et une anomalie ne démontre pas une panne.</p>
+</html>

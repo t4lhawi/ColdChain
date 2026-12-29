@@ -4,3 +4,7 @@
 **/__pycache__
 collected
 .venv
+
+machine_learning/data/*.csv
+machine_learning/models
+machine_learning/notebooks

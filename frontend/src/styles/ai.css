@@ -1,0 +1,38 @@
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.ai-grid > div {
+  background: var(--page);
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ai-grid strong {
+  display: block;
+  font-size: 19px;
+  color: var(--ink);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.ai-state {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 18px;
+  background: var(--page);
+  color: var(--muted);
+}
+.ai-state.normal { background: var(--mint); color: var(--safe); }
+.ai-state.preventive_alert { background: var(--peach); color: var(--orange); }
+.ai-state.current_incident { background: #ffe8ea; color: #ad2032; }
+.ai-grid .unusual { color: var(--orange); }
+.ai [role="alert"], .ai .plot { margin-top: 14px; }
+@media (max-width: 720px) {
+  .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-grid > div { padding: 12px; font-size: 12px; }
+  .ai-grid strong { font-size: 16px; }
+}

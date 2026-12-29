@@ -147,3 +147,5 @@ DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM') or EMAIL_HOST_USER
 EMAIL_TO = os.getenv('EMAIL_TO', '')
 TELEGRAM_TOKEN = os.getenv('TELEGRAM_TOKEN', '')
 TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID', '')
+
+ML_DIR = Path(os.getenv('ML_DIR', Path(DATABASES['default']['NAME']).parent / 'models'))
