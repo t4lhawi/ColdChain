@@ -1,5 +1,5 @@
 import Alpine from "./components/Alpine";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Thermometer, Droplets } from "lucide-react";
 import Header from "./components/Header";
 import DashboardIntro from "./components/DashboardIntro";
@@ -16,6 +16,10 @@ export default function Dashboard() {
   const [dark, setDark] = useState(
     () => localStorage.getItem("theme") === "dark",
   );
+  useEffect(() => {
+    document.body.classList.toggle("dark", dark);
+  }, [dark]);
+
   const { rows = [], low, high } = data || {};
   const latest = rows[0];
   const age = latest?.dt ? now - Date.parse(latest.dt) : Infinity;

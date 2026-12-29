@@ -13,7 +13,7 @@
 
 constexpr uint8_t SENSOR_PIN = 4;
 constexpr uint8_t SENSOR_TYPE = DHT11;  // Change to DHT22 for an AM2302.
-constexpr uint32_t SAMPLE_MS = 30000;
+constexpr uint32_t SAMPLE_MS = 20UL * 60 * 1000;  // Une mesure toutes les 20 minutes.
 constexpr uint32_t WIFI_RETRY_MS = 15000;
 static_assert(SAMPLE_MS >= 2000, "Allow at least two seconds between reads");
 

@@ -1,6 +1,6 @@
 # ColdChain ESP32 sensor
 
-The Arduino sketch sends Celsius and relative humidity to the existing MQTT worker every 30 seconds. Django records the receipt time and handles email and Telegram. Use one device per deployment because the dashboard treats every reading as part of one stream.
+The Arduino sketch sends Celsius and relative humidity to the existing MQTT worker every 20 minutes. Django records the receipt time and handles email and Telegram. Use one device per deployment because the dashboard treats every reading as part of one stream.
 
 ## Wire the sensor
 

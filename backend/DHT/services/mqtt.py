@@ -2,9 +2,10 @@ import json
 import os
 
 import paho.mqtt.client as mqtt
-from django.db import close_old_connections
+from django.db import close_old_connections, transaction
 
 from DHT.serializers import DHT11serialize
+from .incidents import traiter_mesure
 
 
 def receive(client, topic, message):
@@ -15,7 +16,8 @@ def receive(client, topic, message):
         reading = DHT11serialize(data=data)
         if reading.is_valid():
             close_old_connections()
-            reading.save()
+            with transaction.atomic():
+                traiter_mesure(reading.save())
             return
     except (ValueError, RecursionError, OverflowError):
         pass

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+<main class="connexion">
+    <section aria-labelledby="login-title">
+        <div class="login-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.6 10.6l4.1-1.1-1.1-4.1m10.8 13.2-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.6 13.4l4.1 1.1-1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.1"/>
+            </svg>
+            ColdChain
+        </div>
+        <div class="login-panel">
+            <h1 id="login-title">Connexion</h1>
+            <p>Accédez au suivi de la chaîne du froid.</p>
+            <form method="post">
+                {% csrf_token %}
+                {% if form.errors %}<p role="alert">Identifiant ou mot de passe incorrect. Vérifiez vos informations et réessayez.</p>{% endif %}
+                <div>
+                    <label for="{{ form.username.id_for_label }}">Identifiant</label>
+                    <div class="login-field">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+                        {{ form.username }}
+                    </div>
+                </div>
+                <div>
+                    <label for="{{ form.password.id_for_label }}">Mot de passe</label>
+                    <div class="login-field">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+                        {{ form.password }}
+                        <button type="button" id="show-password" aria-controls="{{ form.password.id_for_label }}" aria-label="Afficher le mot de passe" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                                <path class="eye-slash" d="M3 3l18 18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <input type="hidden" name="next" value="{{ next }}">
+                <button type="submit" class="action">Se connecter</button>
+            </form>
+        </div>
+    </section>
+    <footer>Réalisé par <span>Mohamed Talhaoui</span> et <span>Mohamed Hrir</span></footer>
+</main>
+<script>
+    const toggle = document.getElementById("show-password");
+    const password = document.getElementById(toggle.getAttribute("aria-controls"));
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+        const show = password.type === "password";
+        password.type = show ? "text" : "password";
+        toggle.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+    });
+</script>
+{% endblock %}

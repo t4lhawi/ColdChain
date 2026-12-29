@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ColdChain • {% block titre %}Suivi des mesures{% endblock %}</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/operateurs.css">
+</head>
+<body class="app">
+    <script>document.body.classList.toggle("dark", localStorage.getItem("theme") === "dark")</script>
+    {% if user.is_authenticated %}
+    <header>
+        <nav class="session" aria-label="Espace opérateur">
+            <div><b>Bonjour {{ user.get_full_name|default:user.username }}</b>
+                · {{ user.operateur.role_fr|default:"Sans profil" }}</div>
+            <a href="{% url 'dashboard' %}" {% if request.path != '/incidents/' %}aria-current="page"{% endif %}>Tableau de bord</a>
+            {% if user.operateur %}
+            <a href="{% url 'incidents' %}" {% if request.path == '/incidents/' %}aria-current="page"{% endif %}>Incidents</a>
+            {% endif %}
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}<button>Déconnexion</button>
+            </form>
+        </nav>
+    </header>
+    {% endif %}
+    {% block contenu %}{% endblock %}
+</body>
+</html>

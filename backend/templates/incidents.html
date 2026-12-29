@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titre %}Historique des incidents{% endblock %}
+{% block contenu %}
+<main class="historique">
+    <div class="bar">
+        <div>
+            <h1>Historique des incidents</h1>
+            <p class="caption">Plage normale de 2 à 8 °C · Horaires UTC</p>
+        </div>
+        <div class="totaux">
+            <span class="badge actif">En cours · {{ ouverts }}</span>
+            <span class="badge ok">Clôturés · {{ fermes }}</span>
+        </div>
+    </div>
+    <section>
+        {% if incidents %}
+        <div class="scroll" tabindex="0" role="region" aria-label="Historique des incidents">
+        <table>
+            <thead><tr>
+                <th>ID</th><th>État</th><th>Début</th><th>Fin</th><th>Durée</th>
+                <th>Min.</th><th>Max.</th><th>ACK<br>Technique</th>
+                <th>ACK<br>Responsable</th><th>ACK<br>Direction</th>
+                <th>Messages</th><th>Action</th>
+            </tr></thead>
+            <tbody>
+            {% for i in incidents %}
+            <tr>
+                <td>#{{ i.pk }}</td>
+                <td>{% if i.en_cours %}<span class="badge actif">En cours</span>
+                    {% else %}<span class="badge ok">Clôturé</span>{% endif %}</td>
+                <td>{{ i.debut|date:"d/m/Y" }}<br>{{ i.debut|time:"H:i:s" }}</td>
+                <td>{% if i.fin %}{{ i.fin|date:"d/m/Y" }}<br>{{ i.fin|time:"H:i:s" }}{% else %}—{% endif %}</td>
+                <td>{{ i.duree|default_if_none:"—" }}</td>
+                <td>{{ i.temperature_min }} °C</td><td>{{ i.temperature_max }} °C</td>
+                <td>{{ i.ack1|yesno:"Oui,Non" }}</td>
+                <td>{{ i.ack2|yesno:"Oui,Non" }}</td>
+                <td>{{ i.ack3|yesno:"Oui,Non" }}</td>
+                <td class="messages">
+                    {% if i.message1 %}<p><b>Technique</b> · {{ i.message1 }}</p>{% endif %}
+                    {% if i.message2 %}<p><b>Responsable</b> · {{ i.message2 }}</p>{% endif %}
+                    {% if i.message3 %}<p><b>Direction</b> · {{ i.message3 }}</p>{% endif %}
+                    {% if not i.message1 and not i.message2 and not i.message3 %}—{% endif %}
+                </td>
+                <td>
+                    {% if i.acquitte %}Déjà acquitté{% else %}
+                    <form method="post" action="{% url 'ack' i.pk %}">
+                        {% csrf_token %}
+                        <textarea name="message" rows="2" aria-label="Message pour l’incident {{ i.pk }}" placeholder="Votre message"></textarea>
+                        <button class="action">Acquitter</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}<p class="empty">Aucun incident.</p>{% endif %}
+    </section>
+</main>
+{% endblock %}

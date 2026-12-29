@@ -1,0 +1,155 @@
+.session {
+  height: auto;
+  min-height: 58px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0;
+}
+.session div {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.session b { color: var(--ink); }
+.session a, .session button {
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.session a { border-color: transparent; }
+.session a:hover, .session [aria-current] {
+  background: var(--ice);
+  color: var(--green);
+}
+.connexion {
+  width: min(464px, 92%);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 0;
+  align-content: center;
+}
+.connexion footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.connexion footer span { white-space: nowrap; font-weight: 700; }
+.connexion section {
+  padding: 0;
+  border-radius: 24px;
+  box-shadow: 0 18px 60px -22px #123e8040;
+}
+.login-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  height: clamp(116px, 32vw, 158px);
+  padding: clamp(22px, 6vw, 34px);
+  background: linear-gradient(110deg, var(--ice) 15%, transparent 65%),
+              url("alpine.svg") center 42% / cover;
+}
+.login-banner svg {
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  background: var(--primary);
+  color: white;
+  border-radius: 11px;
+}
+.dark .login-banner {
+  background-image: linear-gradient(110deg, var(--ice) 20%, #10254c44 85%), url("alpine.svg");
+}
+.login-panel { padding: clamp(24px, 6vw, 36px); }
+.login-panel > p { margin-top: 6px; color: var(--muted); }
+.connexion form { display: grid; gap: 20px; margin-top: 26px; }
+.connexion label { font-weight: 700; }
+.login-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.login-field svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.login-field > svg { position: absolute; left: 15px; pointer-events: none; }
+.login-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 46px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.login-field input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--ice);
+}
+.login-field:focus-within > svg { color: var(--green); }
+.login-field button {
+  position: absolute;
+  right: 3px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+}
+.login-field button:hover { color: var(--green); }
+.login-field input[type="password"] + button .eye-slash { display: none; }
+.connexion .action { padding: 14px; font-size: 15px; margin-top: 4px; }
+.historique textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  font: inherit;
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.action {
+  background: var(--primary);
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  width: 100%;
+}
+.action:hover { background: #1146b4; }
+.historique { width: min(1500px, 94%); }
+.historique section { padding: 0; }
+.historique .scroll { margin: 0; }
+.historique .empty { padding: 40px; }
+.historique th, .historique td { padding: 16px 10px; font-size: 13px; }
+.historique textarea { min-width: 150px; margin: 0 0 6px; resize: vertical; }
+.historique .messages {
+  min-width: 170px;
+  max-width: 260px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.messages p + p { margin-top: 6px; }
+.totaux { display: flex; gap: 10px; }
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-weight: 800;
+  border-radius: 20px;
+}
+.actif { color: #ad2032; background: #ffe8ea; }
+@media (max-width: 780px) {
+  .session div { width: 100%; }
+  .session { gap: 4px; }
+  .session a, .session button { font-size: 12px; padding: 8px 6px; }
+  .historique td:first-child { position: sticky; left: 0; background: var(--surface); }
+}

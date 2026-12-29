@@ -107,7 +107,10 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'fr'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login'
 
 TIME_ZONE = 'UTC'
 
@@ -128,7 +131,7 @@ STATICFILES_DIRS = [ BASE_DIR / "static" ]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATIC_ROOT = BASE_DIR / 'collected'
-SENSOR_KEY = os.environ['SENSOR_KEY']
+SENSOR_KEY = os.getenv('SENSOR_KEY', '')
 TEMP_MIN = float(os.getenv('TEMP_MIN', '2'))
 TEMP_MAX = float(os.getenv('TEMP_MAX', '8'))
 if not TEMP_MIN < TEMP_MAX:

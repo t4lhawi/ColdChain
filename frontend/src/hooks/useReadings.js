@@ -17,6 +17,7 @@ export default function useReadings() {
         const result = await fetchReadings();
         if (!active) return;
         setData(result);
+        if (result === null) return;
         setError(false);
       } catch {
         if (active) setError(true);
