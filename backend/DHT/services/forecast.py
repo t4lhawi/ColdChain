@@ -19,8 +19,9 @@ def process(row):
     if row.temp is None or row.dt is None:
         return
     # Associer la première mesure proche de l'échéance sans interpoler.
-    for interval, seconds in [(1, 5), (20, 60)]:
-        margin = timedelta(seconds=seconds)
+    from machine_learning.preprocessing import TEN_SECONDS, tolerance
+    for interval in (TEN_SECONDS, 1, 20):
+        margin = timedelta(seconds=tolerance(interval))
         Prediction.objects.filter(
             interval=interval, actual__isnull=True, target_at__range=(row.dt-margin, row.dt+margin)
         ).update(actual=row.temp, actual_at=row.dt)

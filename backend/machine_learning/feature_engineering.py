@@ -1,10 +1,12 @@
 import numpy as np
 import pandas as pd
 
-from .preprocessing import BASE, TUTORIAL, tolerance
+from .preprocessing import BASE, TUTORIAL, TEN_SECONDS, tolerance
 
 
 def horizon(interval):
+    if interval == TEN_SECONDS:
+        return 1
     return 15 if interval == 1 else 20
 
 
@@ -33,8 +35,15 @@ def features(df, source, interval):
 
 def supervised(df, source, interval):
     x = features(df, source, interval)
-    steps = horizon(interval) // interval
     times = df.index.to_series()
+    if interval == TEN_SECONDS:
+        # Utiliser une cible observée même si un paquet intermédiaire a été perdu.
+        targets = df.Temperature.to_frame("target").assign(target_at=times)
+        targets = targets.reindex(df.index + pd.Timedelta(minutes=horizon(interval)),
+                                  method="nearest", tolerance=pd.Timedelta(seconds=tolerance(interval)))
+        targets.index = df.index
+        return x.join(targets).dropna()
+    steps = horizon(interval) // interval
     future = times.shift(-steps)
     # Vérifier aussi le temps écoulé jusqu'à la cible, même avec une horloge variable.
     valid = ((future - times).dt.total_seconds() - horizon(interval) * 60).abs() <= tolerance(interval)

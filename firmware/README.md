@@ -1,6 +1,6 @@
 # ColdChain ESP32 sensor
 
-The Arduino sketch sends Celsius and relative humidity to the existing MQTT worker every 20 minutes. Django records the receipt time and handles email and Telegram. Use one device per deployment because the dashboard treats every reading as part of one stream.
+The Arduino sketch sends Celsius and relative humidity to the existing MQTT worker every 10 seconds. Django records the receipt time and handles email and Telegram. Use one device per deployment because the dashboard treats every reading as part of one stream.
 
 ## Wire the sensor
 
@@ -28,13 +28,24 @@ Use a trusted, isolated network. This broker accepts anonymous, unencrypted MQTT
    ```
 
 3. From the project root, run `docker compose up -d broker mqtt`. This replaces the loopback binding for the broker only. Local MQTT tools must now use that LAN address. Restore `MQTT_BIND_IP=127.0.0.1` and rerun the command to return to local-only access.
-4. Copy `ColdChainESP32/secrets.example.h` to `ColdChainESP32/secrets.h`. Fill in your 2.4 GHz Wi-Fi name, password and the same PC address in `MQTT_HOST`. Match the port and topic above. Use the address alone without a URL scheme. The ESP32 cannot use localhost to reach your PC.
+4. If `include/secrets.h` is missing, move your existing `ColdChainESP32/secrets.h` there or copy [include/secrets.example.h](include/secrets.example.h) to `include/secrets.h`. Fill in your 2.4 GHz Wi-Fi name, password and the same PC address in `MQTT_HOST`. Match the port and topic above. Use the address alone without a URL scheme. The ESP32 cannot use localhost to reach your PC.
 
 ## Build and upload
 
-1. In Arduino IDE install **esp32 by Espressif Systems** and the Adafruit **DHT sensor library** and **Adafruit Unified Sensor** libraries. MQTT is included in the ESP32 core.
-2. Open [ColdChainESP32.ino](ColdChainESP32/ColdChainESP32.ino), select the actual board and its USB serial port, then click **Upload**. Rebuild after changing credentials. Keep the configured firmware binary private.
-3. Open Serial Monitor at **115200 baud**. Expect a Wi-Fi connection, an MQTT connection, a JSON payload such as `{"temp":5.3,"hum":72.0}` and a broker acknowledgement. A build without credentials only prints a configuration reminder.
-4. Check [the latest reading](http://localhost:8000/latest/) and [the dashboard](http://localhost:8000/). The first real reading can trigger notifications. If the broker acknowledges a message but the dashboard stays unchanged, check `docker compose logs --tail 30 mqtt broker` and compare topics.
+Open the **firmware** folder in PlatformIO IDE for VS Code. [platformio.ini](platformio.ini) selects the ESP32 Dev Module and Arduino framework. PlatformIO installs the libraries on the first build. Edit the sensor settings in [src/main.cpp](src/main.cpp).
 
-The device skips failed reads and does not collect samples while disconnected. MQTT QoS 1 may redeliver an unacknowledged packet. Retain is disabled. A broker acknowledgement confirms MQTT receipt only. The backend currently alerts on temperature changes between ranges and includes humidity for context.
+Use **Build**, **Upload** and **Serial Monitor** in PlatformIO, or run these commands from the firmware folder in a PlatformIO terminal.
+
+```sh
+pio run
+pio run -t upload
+pio device monitor
+```
+
+Connect the board over USB before uploading. Rebuild and upload after changing credentials. Keep the configured firmware binary private.
+
+At **115200 baud**, expect `MQTT connected` followed by a broker acknowledgement such as `Broker acknowledged: {"temp":5.3,"hum":72.0}`. A build without credentials only prints a configuration reminder.
+
+Check [the latest reading](http://localhost:8000/latest/) and [the dashboard](http://localhost:8000/). The first real reading can trigger notifications. If the broker acknowledges a message but the dashboard stays unchanged, check `docker compose logs --tail 30 mqtt broker` and compare topics.
+
+The device skips failed reads and does not collect samples while disconnected. MQTT QoS 1 may redeliver an unacknowledged packet. Retain is disabled. A broker acknowledgement confirms MQTT receipt only. The backend alerts on range changes, including recovery, and sends a reminder about every 10 seconds while fresh readings remain HIGH or LOW. Humidity is included for context.

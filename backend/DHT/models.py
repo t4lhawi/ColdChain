@@ -11,6 +11,7 @@ class Dht11(models.Model):
 class Monitor(models.Model):
     last_id = models.BigIntegerField(default=0)
     state = models.CharField(max_length=8, default="NORMAL")
+    last_alert_at = models.DateTimeField(null=True)
 
 
 class Delivery(models.Model):
@@ -70,7 +71,7 @@ class Prediction(models.Model):
     target_at = models.DateTimeField(db_index=True)
     current = models.FloatField()
     predicted = models.FloatField()
-    interval = models.PositiveSmallIntegerField()
+    interval = models.FloatField()  # Minutes, including sub-minute sensor cadences.
     horizon = models.PositiveSmallIntegerField()
     model = models.CharField(max_length=64)
     version = models.CharField(max_length=32)

@@ -26,6 +26,18 @@ def history(interval=20, n=180):
 
 
 class MethodTests(SimpleTestCase):
+    def test_fast_sensor_targets(self):
+        raw = history(n=60)
+        raw["Timestamp"] = pd.date_range("2025-01-01", periods=60, freq="10s", tz="UTC")
+        data, cadence = prepare(raw.drop(5), "sensor")
+        self.assertEqual(cadence, 10 / 60)
+        examples = supervised(data, "sensor", cadence)
+        self.assertEqual(examples.iloc[0].target, raw.Temperature[8])
+        self.assertNotIn(raw.Timestamp[6], examples.index)
+        with self.assertRaises(ValueError):
+            train_model(raw, "sensor", "small")
+        self.assertTrue(train_model(raw, "sensor", "small", pilot=True)["metadata"]["pilot"])
+
     def test_alerts(self):
         for current, predicted, expected in [
             (5, 6, "normal"), (7, 8.5, "preventive_alert"), (3, 1.5, "preventive_alert"),
@@ -110,6 +122,20 @@ class IntegrationTests(TestCase):
         self.assertEqual(self.client.get("/api/ai/prediction/").json()["status"], "current_incident")
         self.post(40, 5)
         self.assertFalse(Incident.objects.get().en_cours)
+
+    def test_ten_second_inference(self):
+        raw = history()
+        raw["Timestamp"] = pd.date_range("2025-01-01", periods=len(raw), freq="10s", tz="UTC")
+        save(train_model(raw, "sensor", "test", True))
+        for second in (0, 10, 20):
+            self.post(second / 60, 5)
+        p = Prediction.objects.get()
+        self.assertEqual(p.interval, 10 / 60)
+        self.assertEqual(p.target_at, self.start + timedelta(seconds=80))
+        self.assertIsNotNone(p.score)
+        self.post(80 / 60, 6)
+        p.refresh_from_db()
+        self.assertEqual(p.actual, 6)
 
     def test_inference(self):
         bundle = train_model(history(), "sensor", "test", True)

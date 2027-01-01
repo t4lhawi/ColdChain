@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 BASE = ["Temperature", "Humidity"]
+TEN_SECONDS = 10 / 60  # Cadences exprimées en minutes.
 FLAGS = ["Door_Status", "Compressor", "Power_Status"]
 TUTORIAL = BASE + ["Ambient_Temp"] + FLAGS
 
@@ -30,13 +31,15 @@ def prepare(raw, source):
 
     # Estimer la cadence récente sans transformer les trous en observations.
     recent = seconds.tail(60)
-    for interval in (1, 20):
+    for interval in (TEN_SECONDS, 1, 20):
         if len(recent) and (abs(recent - interval * 60) <= tolerance(interval)).mean() >= .8:
             return data, interval
-    raise ValueError("Cadence irrégulière ou historique insuffisant (1 ou 20 minutes attendues).")
+    raise ValueError("Cadence irrégulière ou historique insuffisant (10 s, 1 ou 20 min).")
 
 
 def tolerance(interval):
+    if interval == TEN_SECONDS:
+        return 2
     return 5 if interval == 1 else 60
 
 

@@ -8,7 +8,7 @@ from sklearn.linear_model import LinearRegression
 from .evaluation import evaluate
 from .feature_engineering import horizon, split, supervised
 from .predict import path_for
-from .preprocessing import prepare
+from .preprocessing import prepare, TEN_SECONDS
 
 
 def compare(train, test, columns):
@@ -29,13 +29,16 @@ def compare(train, test, columns):
     return models, scores
 
 
-def train_model(raw, source, dataset, anomalies=False):
+def train_model(raw, source, dataset, anomalies=False, pilot=False):
     data, interval = prepare(raw, source)
     if source == 'sensor' and data.Temperature.nunique() < 2:
         raise ValueError('Historique sans variation de température.')
     examples = supervised(data, source, interval)
-    if len(examples) < 100:
-        raise ValueError(f"{len(examples)} exemples valides. Minimum pédagogique : 100.")
+    if pilot and (source != "sensor" or interval != TEN_SECONDS):
+        raise ValueError("Le mode pilote exige des mesures à 10 secondes.")
+    minimum = 32 if pilot else 100
+    if len(examples) < minimum:
+        raise ValueError(f"{len(examples)} exemples valides. Minimum requis : {minimum}.")
     columns = list(examples.columns[:-2])
     train, test = split(examples)
     inner, validation = split(train)
@@ -48,7 +51,8 @@ def train_model(raw, source, dataset, anomalies=False):
                 interval_minutes=interval, horizon_minutes=horizon(interval),
                 training_shape=[len(train), len(columns)], test_shape=[len(test), len(columns)],
                 test_start=test.index[0].isoformat(), validation=scores, metrics=metrics,
-                rows=len(data), missing=int(data.isna().sum().sum()))
+                rows=len(data), examples=len(examples), pilot=len(examples) < 100,
+                missing=int(data.isna().sum().sum()))
     bundle = {"metadata": meta, "model": models[winner]}
     if anomalies:
         from .anomaly_detection import fit_detector

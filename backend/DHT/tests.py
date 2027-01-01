@@ -1,4 +1,6 @@
 import json
+from datetime import timedelta
+from django.utils import timezone
 from types import SimpleNamespace
 from unittest.mock import patch
 from django.core.management import call_command
@@ -6,12 +8,37 @@ from django.core import mail
 from django.test import TestCase, override_settings
 from .services.alerts import process, dispatch
 from .services.mqtt import receive
-from .models import Delivery, Dht11
+from .models import Delivery, Dht11, Monitor
 
 
 @override_settings(SENSOR_KEY="test", TEMP_MIN=2, TEMP_MAX=8,
                    EMAIL_TO="test@example.org", TELEGRAM_CHAT_ID="1")
 class Alerts(TestCase):
+    def test_reminders_and_recovery(self):
+        start = timezone.now()
+        for seconds, temp, count in [(0, 10, 2), (9.8, 11, 2), (10, None, 4),
+                                     (11, 1, 6), (21, 1, 8), (22, 5, 10),
+                                     (32, 5, 10)]:
+            with patch("django.utils.timezone.now", return_value=start + timedelta(seconds=seconds)):
+                if temp is not None:
+                    Dht11.objects.create(temp=temp, hum=50)
+                process()
+                process()
+                self.assertEqual(Delivery.objects.count(), count)
+        for state in ("HIGH", "LOW"):
+            reminders = Delivery.objects.filter(body__contains=f"{state} reminder")
+            self.assertCountEqual(reminders.values_list("channel", flat=True), ["email", "telegram"])
+
+    def test_existing_high_waits_for_fresh_reading(self):
+        Monitor.objects.create(pk=1, state="HIGH")
+        with patch("django.utils.timezone.now", return_value=timezone.now() - timedelta(hours=1)):
+            Dht11.objects.create(temp=13)
+        process()
+        self.assertFalse(Delivery.objects.exists())
+        Dht11.objects.create(temp=14)
+        process()
+        self.assertEqual(Delivery.objects.filter(body__contains="HIGH reminder").count(), 2)
+
     def test_http(self):
         data = {"temp": 4, "hum": 64}
         self.assertEqual(self.client.post("/api/post", data).status_code, 403)

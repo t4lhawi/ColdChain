@@ -31,7 +31,9 @@ Le dossier backend/machine_learning contient les étapes suivantes.
 
 **Capteur.** Les cinq mesures initiales ont des intervalles de 29,1 à 1 388,3 secondes, avec une médiane de 45,7 secondes. Elles ne constituent pas une série exploitable. Au moins 80 % des 60 derniers intervalles disponibles doivent correspondre à une cadence acceptée. La tolérance vaut 5 secondes pour une minute et 60 secondes pour vingt minutes. Chaque fenêtre exige trois observations consécutives complètes. Les entrées sont les températures et humidités courantes et aux deux pas précédents, la moyenne et l’écart type de température sur ces trois points, la dernière variation thermique et la pente en °C/minute. Les fenêtres irrégulières sont exclues. Aucun état de porte, de moteur ou d’alimentation n’est inventé.
 
-À une minute, la cible est quinze pas plus tard. À vingt minutes, elle correspond au prochain relevé. Les intervalles intermédiaires et l’écart total sont vérifiés. Un minimum pédagogique de 100 exemples valides et une température variable sont exigés. Il faut collecter bien davantage de cycles, notamment des excursions, pour juger de la généralisation.
+À dix secondes, les trois dernières mesures doivent respecter la cadence à deux secondes près. La cible est la température observée au plus près de l’échéance à une minute, avec une tolérance de deux secondes. Une perte de paquet entre la fenêtre et la cible est admise. Aucune cible n’est interpolée. À une minute, la cible est quinze pas plus tard. À vingt minutes, elle correspond au prochain relevé. Pour ces deux cadences, les intervalles intermédiaires et l’écart total sont vérifiés.
+
+L’entraînement standard exige 100 exemples valides et une température variable. À dix secondes seulement, la commande `docker compose exec mqtt python manage.py train_model --source sensor --anomalies --pilot` permet un essai dès 32 exemples. Le tableau de bord indique si le modèle utilise moins de 100 exemples. Relancer la commande sans `--pilot` dès que l’historique le permet. Il faut collecter bien davantage de cycles, notamment des excursions, pour juger de la généralisation.
 
 ## Sélection et mesure de la performance
 

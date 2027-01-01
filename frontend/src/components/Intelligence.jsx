@@ -77,14 +77,14 @@ export default function Intelligence({ series, dark, error }) {
     const controller = new AbortController();
     async function refresh() {
       try {
-        const [current, history] = await Promise.all(["prediction", "history"].map(async path => {
+        const [current, history, metrics] = await Promise.all(["prediction", "history", "metrics"].map(async path => {
           const response = await fetch("/api/ai/" + path + "/", {
             signal: controller.signal, cache: "no-store",
           });
           if (!response.ok) throw Error(response.status);
           return response.json();
         }));
-        if (!controller.signal.aborted) setData({ current, history: history.results });
+        if (!controller.signal.aborted) setData({ current, history: history.results, model: metrics.metadata });
       } catch {
         if (!controller.signal.aborted) setData(null);
       }
@@ -113,7 +113,7 @@ export default function Intelligence({ series, dark, error }) {
         <span className={"ai-state " + status} role="status" aria-label="État prédictif">{labels[status]}</span>
       </div>
       {status === "preventive_alert" && <p role="alert">
-        Alerte préventive : la température risque de {predicted > 8 ? "dépasser 8 °C" : "passer sous 2 °C"} dans {minutes} minutes.
+        Alerte préventive : la température risque de {predicted > 8 ? "dépasser 8 °C" : "passer sous 2 °C"} dans {minutes} {minutes === 1 ? "minute" : "minutes"}.
       </p>}
       <div className="ai-grid">
         {cards.map(([name, value]) => <div key={name}>{name}<strong>{value}</strong></div>)}
@@ -124,7 +124,9 @@ export default function Intelligence({ series, dark, error }) {
       </div>
       <p className="caption">{p.target_timestamp
         ? p.model + " · Cible du " + stamp(p.target_timestamp)
+        : data?.model ? data.model.model + " · En attente de trois mesures récentes à la cadence du modèle."
         : "Prédiction indisponible. Un modèle compatible et des mesures régulières sont nécessaires."}</p>
+      {data?.model?.pilot && <p className="caption">Modèle pilote · {data.model.examples} exemples. Les résultats restent provisoires.</p>}
       {p.is_anomaly && <p className="caption">Un écart statistique ne confirme pas une panne.</p>}
       {series.length > 0 && <ForecastChart series={series} predictions={data?.history || []} dark={dark} />}
     </section>
